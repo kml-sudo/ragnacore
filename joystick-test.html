@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>RAGNACORE Joystick Diagnostic</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#070c16;color:#effaff;font-family:system-ui,Arial;touch-action:none}
+main{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+h1{font-size:clamp(22px,7vw,34px);letter-spacing:.12em;color:#68f5ff;margin:0 0 8px}
+p{color:#a8cbd5;font-size:13px;line-height:1.5;max-width:320px}
+#status{font-size:14px;font-weight:800;letter-spacing:.08em;margin:18px 0 8px;color:#ffcc72}
+#coords{font-variant-numeric:tabular-nums;font-size:13px;color:#bdeaf2}
+#pad{position:fixed;left:22px;bottom:max(24px,env(safe-area-inset-bottom));width:148px;height:148px;border:2px solid #6edce8;border-radius:50%;background:#092132dd;box-shadow:0 0 28px #05c8e544;touch-action:none;pointer-events:auto;user-select:none;-webkit-user-select:none}
+#knob{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:linear-gradient(145deg,#9ffaff,#23869c);border:2px solid #d8ffff;pointer-events:none;transform:translate(0,0)}
+#reset{position:fixed;right:22px;bottom:max(62px,env(safe-area-inset-bottom));padding:15px 20px;border:1px solid #75ddeb;border-radius:12px;background:#14263b;color:#efffff;font-weight:900;touch-action:manipulation}
+small{position:fixed;bottom:12px;left:0;right:0;color:#7296a3;font-size:10px}
+</style>
+</head>
+<body>
+<main><h1>RAGNACORE</h1><b>JOYSTICK INPUT TEST</b><div id="status">WAITING FOR TOUCH</div><div id="coords">X: 0.00 · Y: 0.00</div><p>Drag the left control in any direction. The status should change to INPUT RECEIVED and the knob should follow your finger.</p></main>
+<div id="pad" aria-label="Virtual joystick"><div id="knob"></div></div>
+<button id="reset" type="button">RESET TEST</button>
+<small>ISOLATED TEST · NO GAME ENGINE · NO GAMEPLAY CODE</small>
+<script>
+(()=> {
+ const pad=document.getElementById('pad'),knob=document.getElementById('knob');
+ const status=document.getElementById('status'),coords=document.getElementById('coords');
+ let active=null,events=0;
+ function update(x,y){
+  const r=pad.getBoundingClientRect();let dx=x-r.left-r.width/2,dy=y-r.top-r.height/2;
+  const max=48,len=Math.hypot(dx,dy);if(len>max){dx=dx/len*max;dy=dy/len*max;}
+  const vx=dx/max,vy=dy/max;knob.style.transform='translate('+dx+'px,'+dy+'px)';
+  coords.textContent='X: '+vx.toFixed(2)+' · Y: '+vy.toFixed(2);
+  events++;status.textContent='INPUT RECEIVED · '+events;status.style.color='#72f5ad';
+ }
+ function reset(){active=null;knob.style.transform='translate(0,0)';coords.textContent='X: 0.00 · Y: 0.00';}
+ pad.addEventListener('pointerdown',e=>{e.preventDefault();active=e.pointerId;try{pad.setPointerCapture(e.pointerId)}catch(_){}update(e.clientX,e.clientY)});
+ pad.addEventListener('pointermove',e=>{if(active!==e.pointerId)return;e.preventDefault();update(e.clientX,e.clientY)});
+ function end(e){if(active===e.pointerId)reset()}
+ pad.addEventListener('pointerup',end);pad.addEventListener('pointercancel',end);pad.addEventListener('lostpointercapture',end);
+ document.getElementById('reset').addEventListener('click',()=>{reset();events=0;status.textContent='WAITING FOR TOUCH';status.style.color='#ffcc72'});
+})();
+</script>
+</body></html>
