@@ -15,19 +15,14 @@
 (()=>{'use strict';
 const $=id=>document.getElementById(id),canvas=$('renderCanvas');
 function wireJoystick(el,knob,setVector){
- let touchId=null,mouseId=null;
- el.style.touchAction='none';el.style.pointerEvents='auto';el.style.userSelect='none';el.style.webkitUserSelect='none';
- function apply(x,y){const r=el.getBoundingClientRect();let dx=x-r.left-r.width/2,dy=y-r.top-r.height/2;const max=Math.max(24,r.width*.36),len=Math.hypot(dx,dy);if(len>max){dx=dx/len*max;dy=dy/len*max}setVector(dx/max,dy/max);knob.style.transform='translate('+dx+'px,'+dy+'px)';}
- function reset(){touchId=null;mouseId=null;setVector(0,0);knob.style.transform='translate(0,0)';}
- el.addEventListener('touchstart',e=>{if(touchId!==null)return;const t=e.changedTouches[0];if(!t)return;touchId=t.identifier;if(e.cancelable)e.preventDefault();apply(t.clientX,t.clientY);},{passive:false});
- window.addEventListener('touchmove',e=>{if(touchId===null)return;const t=Array.from(e.changedTouches).find(v=>v.identifier===touchId);if(t){if(e.cancelable)e.preventDefault();apply(t.clientX,t.clientY);}},{passive:false});
- const touchRelease=e=>{if(touchId!==null&&Array.from(e.changedTouches).some(v=>v.identifier===touchId))reset();};
- window.addEventListener('touchend',touchRelease,{passive:false});window.addEventListener('touchcancel',touchRelease,{passive:false});
- el.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||touchId!==null)return;if(e.cancelable)e.preventDefault();mouseId=e.pointerId;apply(e.clientX,e.clientY);try{el.setPointerCapture(e.pointerId);}catch(_){}},{passive:false});
- window.addEventListener('pointermove',e=>{if(mouseId===e.pointerId){if(e.cancelable)e.preventDefault();apply(e.clientX,e.clientY);}},{passive:false});
- const mouseRelease=e=>{if(mouseId===e.pointerId)reset();};
- window.addEventListener('pointerup',mouseRelease);window.addEventListener('pointercancel',mouseRelease);
- el.addEventListener('contextmenu',e=>e.preventDefault());
+ let activePointer=null;
+ el.style.touchAction='none';el.style.pointerEvents='auto';el.style.userSelect='none';el.style.webkitUserSelect='none';el.style.position='relative';el.style.zIndex='1000';
+ const controls=el.closest('.controls');if(controls){controls.style.pointerEvents='auto';controls.style.zIndex='999';}
+ function apply(x,y){const r=el.getBoundingClientRect();let dx=x-r.left-r.width/2,dy=y-r.top-r.height/2;const max=Math.max(24,r.width*.36),len=Math.hypot(dx,dy);if(len>max){dx=dx/len*max;dy=dy/len*max;}setVector(dx/max,dy/max);knob.style.transform='translate('+dx+'px,'+dy+'px)';}
+ function reset(){activePointer=null;setVector(0,0);knob.style.transform='translate(0,0)';}
+ el.addEventListener('pointerdown',e=>{if(activePointer!==null)return;activePointer=e.pointerId;e.preventDefault();try{el.setPointerCapture(e.pointerId);}catch(_){}apply(e.clientX,e.clientY);});
+ el.addEventListener('pointermove',e=>{if(activePointer!==e.pointerId)return;e.preventDefault();apply(e.clientX,e.clientY);});
+ const release=e=>{if(activePointer===e.pointerId)reset();};el.addEventListener('pointerup',release);el.addEventListener('pointercancel',release);el.addEventListener('lostpointercapture',release);el.addEventListener('contextmenu',e=>e.preventDefault());
 }
 
 let babylonReady=false;try{babylonReady=!!(window.BABYLON&&window.BABYLON.Engine&&window.BABYLON.Engine.isSupported())}catch(_){babylonReady=false}
