@@ -27,7 +27,7 @@
 </style><script src="https://cdn.babylonjs.com/babylon.js"></script><script src="https://cdn.babylonjs.com/loaders/babylonjs.loaders.min.js"></script></head><body>
 <div id="overlay" class="hidden"><div class="panel" id="panel"></div></div>
 <canvas id="renderCanvas"></canvas>
-<div id="diag" class="diag">DIAG STARTING</div><div id="hud"><div class="top"><div><div class="brand">RAGNACORE</div><div class="sub">SECTOR 07 // CORE AWAKENING</div><div class="entryBuild">BUILD 0.7.10</div><div class="unitLabel">LV 1&nbsp;&nbsp; WARFORGED VANGUARD</div></div><div class="stats"><div class="stat"><b id="kills">0</b><small>KILLS</small></div><div class="stat"><b id="wave">1</b><small>WAVE</small></div><div class="stat"><b id="coins">0</b><small>CORES</small></div></div></div>
+<div id="diag" class="diag">DIAG STARTING</div><div id="hud"><div class="top"><div><div class="brand">RAGNACORE</div><div class="sub">SECTOR 07 // CORE AWAKENING</div><div class="entryBuild">BUILD 0.7.11</div><div class="unitLabel">LV 1&nbsp;&nbsp; WARFORGED VANGUARD</div></div><div class="stats"><div class="stat"><b id="kills">0</b><small>KILLS</small></div><div class="stat"><b id="wave">1</b><small>WAVE</small></div><div class="stat"><b id="coins">0</b><small>CORES</small></div></div></div>
 <div class="vital"><div class="bar"><div class="fill" id="hp"></div></div><div class="vlabel">VITALITY <span id="hpnum">100</span>/100</div></div><div class="objective" id="objective">ELIMINATE HOSTILES · 0 / 5 TO CORE UPGRADE</div><div class="bossbar" id="bossbar"><div class="bar"><div class="fill" id="bosshp"></div></div><div class="vlabel">TITAN // CORE INTEGRITY</div></div><div id="toast"></div>
 </div><div class="controls"><div class="joy" id="joy"><div class="knob" id="knob"></div></div></div>
 
@@ -212,8 +212,8 @@ generate();bindControls();for(let i=0;i<5;i++)spawn(false);updateHud();requestAn
 return;
 }
 const B=BABYLON;document.querySelectorAll('.splash,.splash-screen,[id*=splash]').forEach(n=>n.remove());const engine=new B.Engine(canvas,true,{antialias:true,stencil:true}),scene=new B.Scene(engine);scene.clearColor=new B.Color4(.018,.03,.065,1);
-const camera=new B.ArcRotateCamera('camera',-Math.PI/4,.72,36,new B.Vector3(7,.55,6),scene);
-camera.lowerRadiusLimit=36;camera.upperRadiusLimit=36;camera.radius=36;camera.beta=.72;camera.fov=.82;camera.inputs.clear();
+const camera=new B.ArcRotateCamera('camera',-Math.PI/4,.98,54,new B.Vector3(7,.55,6),scene);
+camera.lowerRadiusLimit=54;camera.upperRadiusLimit=54;camera.radius=54;camera.beta=.98;camera.fov=.88;camera.inputs.clear();
 scene.fogMode=B.Scene.FOGMODE_EXP2;scene.fogDensity=.0065;scene.fogColor=new B.Color3(.018,.022,.038);
 const hemi=new B.HemisphericLight('industrial ambient',new B.Vector3(0,1,0),scene);hemi.intensity=.56;hemi.diffuse=new B.Color3(.68,.72,.88);hemi.groundColor=new B.Color3(.06,.07,.12);
 const sun=new B.DirectionalLight('overhead key',new B.Vector3(-.35,-1,.42),scene);sun.position.set(8,18,-10);sun.intensity=1.05;sun.diffuse=new B.Color3(.88,.88,1);
