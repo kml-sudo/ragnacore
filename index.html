@@ -29,7 +29,7 @@ const canvas=document.getElementById('renderCanvas');
 if(!window.BABYLON){document.getElementById('start').innerHTML='<div class="card"><h1>RAGNACORE</h1><p>Could not load the 3D engine. Check your internet connection and reload.</p></div>';return;}
 const engine=new BABYLON.Engine(canvas,true,{preserveDrawingBuffer:false,stencil:true,antialias:true});
 const scene=new BABYLON.Scene(engine);scene.clearColor=new BABYLON.Color4(.035,.045,.06,1);
-const camera=new BABYLON.ArcRotateCamera('camera',-Math.PI/4,.72,27,new BABYLON.Vector3(0,1,0),scene);camera.fov=.78;camera.lowerRadiusLimit=25;camera.upperRadiusLimit=29;camera.wheelPrecision=100000;camera.panningSensibility=0;
+const camera=new BABYLON.ArcRotateCamera('camera',-Math.PI/4,.42,36,new BABYLON.Vector3(0,1,0),scene);camera.fov=.78;camera.lowerRadiusLimit=34;camera.upperRadiusLimit=38;camera.wheelPrecision=100000;camera.panningSensibility=0;
 const hemi=new BABYLON.HemisphericLight('hemi',new BABYLON.Vector3(0,1,0),scene);hemi.intensity=.8;
 const key=new BABYLON.DirectionalLight('key',new BABYLON.Vector3(-.5,-1,.35),scene);key.position=new BABYLON.Vector3(8,14,-8);key.intensity=1.15;
 const mat=(name,color,emissive=null)=>{let m=new BABYLON.StandardMaterial(name,scene);m.diffuseColor=BABYLON.Color3.FromHexString(color);if(emissive)m.emissiveColor=BABYLON.Color3.FromHexString(emissive);return m;};
