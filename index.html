@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#080d18"><title>RAGNACORE | Roguelite Prototype 0.6.1</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#080d18"><title>RAGNACORE | Roguelite Prototype 0.6.2</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#070c16;color:#effaff;font-family:system-ui,Arial;touch-action:none}#renderCanvas{width:100%;height:100%;display:block;touch-action:none;pointer-events:none}
 #hud{position:fixed;inset:0;z-index:1001;pointer-events:none;text-shadow:0 2px 5px #000}.top{position:absolute;top:max(10px,env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start}.brand{font-size:19px;font-weight:1000;letter-spacing:.15em;color:#68f5ff}.sub{font-size:8px;letter-spacing:.25em;color:#c18aff}.stats{display:flex;gap:6px}.stat{background:#101a2cdd;border:1px solid #3b8499;border-radius:8px;padding:5px 8px;min-width:53px;text-align:center}.stat b{display:block;font-size:16px}.stat small{font-size:8px;color:#9bd8e4;letter-spacing:.1em}.vital{position:absolute;top:68px;left:13px;width: min(54vw,230px)}.bar{height:10px;background:#172131;border:1px solid #547282;border-radius:20px;overflow:hidden}.fill{height:100%;width:100%;background:linear-gradient(90deg,#fa426b,#ff9b63)}.vlabel{font-size:9px;color:#b8dce5;margin-top:3px;letter-spacing:.12em}.objective{position:absolute;top:105px;left:13px;font-size:10px;color:#b9dce6}.bossbar{display:none;position:absolute;top:126px;left:13px;right:13px}.bossbar .fill{background:linear-gradient(90deg,#c331f5,#ff4f83)}.controls{position:fixed;inset:0;z-index:2147483646;pointer-events:none;touch-action:none;padding:0;display:block}.joy{width:116px;height:116px;touch-action:none;border:2px solid #6edce8aa;border-radius:50%;background:#09213288;position:fixed;display:none;pointer-events:none;box-shadow:0 0 22px #05c8e544}.knob{position:absolute;pointer-events:none;width:44px;height:44px;left:34px;top:34px;border-radius:50%;background:linear-gradient(145deg,#9ffaff,#23869c);border:2px solid #d8ffff}.actions{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(2,68px);gap:9px;pointer-events:auto}.act{height:68px;width:68px;border-radius:50%;border:2px solid #75ddeb;background:radial-gradient(circle at 30% 20%,#315d76,#101c32);color:#efffff;font-weight:900;font-size:10px;box-shadow:0 4px 14px #0009;touch-action:none}.act.primary{border-color:#ff9d6c;background:radial-gradient(circle at 30% 20%,#a74b64,#321c39)}.act:active{transform:scale(.94)}#toast{position:absolute;top:39%;left:50%;transform:translate(-50%,-50%);font-size:25px;font-weight:1000;letter-spacing:.12em;color:#76f8ff;opacity:0;text-align:center;white-space:nowrap}
@@ -7,7 +7,7 @@
 @media(min-width:700px){.controls{padding:0 7vw}.joy{width:135px;height:135px}.knob{left:43px;top:43px}.actions{grid-template-columns:repeat(2,78px)}.act{width:78px;height:78px}}
 .diag{position:fixed;left:8px;bottom:8px;z-index:1003;padding:5px 7px;border:1px solid #4c8294;border-radius:6px;background:#06111ee8;color:#a9efff;font:10px monospace;pointer-events:none;white-space:pre-wrap;max-width:calc(100vw - 16px);overflow-wrap:anywhere}</style><script src="https://cdn.babylonjs.com/babylon.js"></script></head><body>
 <div id="overlay" class="hidden"><div class="panel" id="panel"></div></div>\n<canvas id="renderCanvas"></canvas>
-<div id="diag" class="diag">DIAG STARTING</div><div id="hud"><div class="top"><div><div class="brand">RAGNACORE</div><div class="sub">SECTOR 07 // CORE AWAKENING</div><div class="entryBuild">BUILD 0.6.1</div></div><div class="stats"><div class="stat"><b id="kills">0</b><small>KILLS</small></div><div class="stat"><b id="wave">1</b><small>WAVE</small></div><div class="stat"><b id="coins">0</b><small>CORES</small></div></div></div>
+<div id="diag" class="diag">DIAG STARTING</div><div id="hud"><div class="top"><div><div class="brand">RAGNACORE</div><div class="sub">SECTOR 07 // CORE AWAKENING</div><div class="entryBuild">BUILD 0.6.2</div></div><div class="stats"><div class="stat"><b id="kills">0</b><small>KILLS</small></div><div class="stat"><b id="wave">1</b><small>WAVE</small></div><div class="stat"><b id="coins">0</b><small>CORES</small></div></div></div>
 <div class="vital"><div class="bar"><div class="fill" id="hp"></div></div><div class="vlabel">VITALITY <span id="hpnum">100</span>/100</div></div><div class="objective" id="objective">ELIMINATE HOSTILES · 0 / 5 TO CORE UPGRADE</div><div class="bossbar" id="bossbar"><div class="bar"><div class="fill" id="bosshp"></div></div><div class="vlabel">TITAN // CORE INTEGRITY</div></div><div id="toast"></div>
 </div><div class="controls"><div class="joy" id="joy"><div class="knob" id="knob"></div></div></div>
 
@@ -195,17 +195,52 @@ function generateSector(){if(scene.getTransformNodeByName('procedural sector lay
 // central reactor ring
 let ring=B.MeshBuilder.CreateTorus('core arena ring',{diameter:8,thickness:.16,tessellation:8},scene);ring.rotation.x=Math.PI/2;ring.position.y=.06;ring.material=m.cyan;
 let pad=box('core dais',5,.22,5,m.dark,0,-.1,0);for(let i=0;i<4;i++){let a=i*Math.PI/2;let beam=box('reactor glyph',.16,.12,2,m.cyan,Math.cos(a)*2.1,.08,Math.sin(a)*2.1);beam.rotation.y=a}
-const hero=new B.TransformNode('protocol runner',scene);hero.position.set(0,0,8);
-const sphere=(name,diam,material,x,y,z,parent=hero)=>{let o=B.MeshBuilder.CreateSphere(name,{diameter:diam,segments:8},scene);o.parent=parent;o.position.set(x,y,z);o.material=material;return o};
-const limb=(name,x1,y1,z1,x2,y2,z2,r,material,parent=hero)=>{let a=new B.Vector3(x1,y1,z1),b=new B.Vector3(x2,y2,z2),v=b.subtract(a),o=B.MeshBuilder.CreateCylinder(name,{height:v.length(),diameterTop:r*1.45,diameterBottom:r*2,tessellation:7},scene);o.parent=parent;o.position.copyFrom(a.add(b).scale(.5));o.rotationQuaternion=new B.Quaternion();B.Quaternion.FromUnitVectorsToRef(new B.Vector3(0,1,0),v.normalize(),o.rotationQuaternion);o.material=material;return o};
-const torso=B.MeshBuilder.CreateCylinder('tapered armored torso',{height:1.18,diameterTop:.62,diameterBottom:1.02,tessellation:6},scene);torso.parent=hero;torso.position.y=1.48;torso.material=m.hero;
-sphere('upper chest plate',.9,m.steel,0,1.82,.05);sphere('left pauldron',.68,m.steel,-.67,1.9,0);sphere('right pauldron',.68,m.steel,.67,1.9,0);
-const helm=B.MeshBuilder.CreatePolyhedron('faceted war helmet',{type:1,size:.48},scene);helm.parent=hero;helm.position.set(0,2.34,0);helm.scaling.set(1.05,1.2,.95);helm.material=m.white;box('wide luminous visor',.58,.13,.12,m.cyan,0,2.35,.39,hero);box('helmet crest',.18,.3,.16,m.pink,0,2.77,-.02,hero);
-sphere('reactor housing',.48,m.dark,0,1.48,.34);sphere('chest reactor',.3,m.pink,0,1.49,.56);
-limb('left upper arm',-.68,1.8,0,-.88,1.13,.02,.27,m.hero);limb('left forearm',-.88,1.13,.02,-.95,.62,.16,.22,m.white);sphere('left gauntlet',.38,m.cyan,-.95,.58,.2);
-limb('right upper arm',.68,1.8,0,.86,1.25,.02,.27,m.hero);limb('right forearm',.86,1.25,.02,1.02,.76,.2,.23,m.steel);sphere('right fist',.38,m.gold,1.02,.7,.25);
-limb('left thigh',-.28,.92,0,-.32,.48,.02,.3,m.steel);limb('left shin',-.32,.48,.02,-.34,.12,.18,.22,m.dark);limb('right thigh',.28,.92,0,.32,.48,.02,.3,m.steel);limb('right shin',.32,.48,.02,.34,.12,.18,.22,m.dark);box('left armored boot',.48,.2,.65,m.dark,-.34,.1,.22,hero);box('right armored boot',.48,.2,.65,m.dark,.34,.1,.22,hero);
-const weapon=new B.TransformNode('heavy plasma cleaver',scene);weapon.parent=hero;weapon.position.set(1.12,1.12,.12);limb('weapon haft',0,-.25,0,0,.75,0,.13,m.gold,weapon);let blade=B.MeshBuilder.CreatePolyhedron('faceted plasma blade',{type:1,size:.72},scene);blade.parent=weapon;blade.position.set(0,1.05,.02);blade.scaling.set(.5,1.25,.3);blade.material=m.cyan;box('blade energy spine',.09,1.2,.08,m.white,0,1.05,.27,weapon);
+const hero=new B.TransformNode('RAGNACORE HERO // WARFORGED VANGUARD',scene);hero.position.set(0,0,8);
+const heroRig=new B.TransformNode('hero animation rig',scene);heroRig.parent=hero;
+const sphere=(name,diam,material,x,y,z,parent=heroRig)=>{let o=B.MeshBuilder.CreateSphere(name,{diameter:diam,segments:12},scene);o.parent=parent;o.position.set(x,y,z);o.material=material;return o};
+const limb=(name,x1,y1,z1,x2,y2,z2,r,material,parent=heroRig)=>{let a=new B.Vector3(x1,y1,z1),b=new B.Vector3(x2,y2,z2),v=b.subtract(a),o=B.MeshBuilder.CreateCylinder(name,{height:v.length(),diameterTop:r*1.45,diameterBottom:r*2,tessellation:8},scene);o.parent=parent;o.position.copyFrom(a.add(b).scale(.5));o.rotationQuaternion=new B.Quaternion();B.Quaternion.FromUnitVectorsToRef(new B.Vector3(0,1,0),v.normalize(),o.rotationQuaternion);o.material=material;return o};
+const plate=(name,w,h,d,material,x,y,z,parent=heroRig)=>{let o=B.MeshBuilder.CreatePolyhedron(name,{type:1,size:1},scene);o.parent=parent;o.position.set(x,y,z);o.scaling.set(w/1.55,h/1.55,d/1.55);o.material=material;return o};
+const redArmor=mat('hero crimson pauldron enamel','#8d263f','#3e1028'),goldTrim=mat('hero antique gold trim','#c19a52','#5b3c16'),blackArmor=mat('hero black ceramite','#111a29'),silverHair=mat('hero silver crest','#c8d1d8','#657b8b'),visorMat=mat('hero hot magenta visor','#ff39d4','#ff16c9');
+const torso=B.MeshBuilder.CreateCylinder('hero armored cuirass',{height:1.12,diameterTop:.72,diameterBottom:1.12,tessellation:8},scene);torso.parent=heroRig;torso.position.y=1.43;torso.material=blackArmor;
+plate('hero chest breastplate',1.22,.82,.42,m.steel,0,1.67,.17);
+plate('hero abdominal armor',.78,.46,.38,m.dark,0,1.18,.19);
+plate('hero central chest crest',.42,.5,.16,goldTrim,0,1.72,.4);
+sphere('hero reactor housing',.38,m.dark,0,1.42,.36);sphere('hero magenta reactor core',.23,m.pink,0,1.43,.53);
+for(let side of [-1,1]){
+ const shoulder=plate(side<0?'hero crimson heraldic shoulder':'hero gunmetal shoulder',1.05,.74,.92,side<0?redArmor:blackArmor,side*.78,1.91,.02);
+ shoulder.rotation.z=side*.08;
+ const rim=plate('shoulder gold rim',1.12,.12,.96,goldTrim,side*.78,2.23,.02);rim.rotation.z=side*.08;
+ plate('shoulder insignia plate',.54,.34,.12,side<0?redArmor:m.steel,side*.78,1.93,.49);
+ limb('upper arm actuator',side*.78,1.72,.02,side*.94,1.2,.04,.27,blackArmor);
+ limb('forearm armored vambrace',side*.94,1.2,.04,side*1.03,.67,.19,.25,m.steel);
+ plate('forearm magenta energy strip',.13,.48,.09,m.pink,side*1.04,.96,.38);
+ sphere('armoured gauntlet',.38,blackArmor,side*1.03,.59,.22);
+ limb('armoured thigh',side*.3,1.02,0,side*.34,.53,.04,.32,m.dark);
+ plate('thigh front plate',.5,.55,.18,m.steel,side*.34,.76,.22);
+ limb('armoured greave',side*.34,.53,.04,side*.35,.13,.18,.25,blackArmor);
+ plate('knee guard',.48,.32,.2,goldTrim,side*.35,.48,.27);
+ box('heavy power boot',.52,.24,.78,blackArmor,side*.35,.12,.3,heroRig);
+ box('boot magenta indicator',.22,.06,.06,m.pink,side*.35,.23,.68,heroRig);
+}
+const helm=B.MeshBuilder.CreatePolyhedron('hero enclosed angular war helmet',{type:1,size:.53},scene);helm.parent=heroRig;helm.position.set(0,2.39,.02);helm.scaling.set(1.08,1.16,1.02);helm.material=blackArmor;
+plate('helmet brow crest',.72,.2,.25,goldTrim,0,2.66,.31);
+plate('helmet face mask',.58,.48,.28,m.dark,0,2.31,.37);
+box('hero signature magenta visor',.66,.13,.1,visorMat,0,2.43,.55,heroRig);
+for(let side of [-1,1]){let ear=B.MeshBuilder.CreateCylinder('helmet side vox module',{height:.3,diameter:.32,tessellation:10},scene);ear.parent=heroRig;ear.rotation.z=Math.PI/2;ear.position.set(side*.55,2.38,.02);ear.material=goldTrim; sphere('helmet magenta comm light',.13,m.pink,side*.61,2.39,.04)}
+// Short silver crest visible behind the helmet, matching the approved hero reference.
+for(let i=0;i<5;i++){let tuft=plate('silver swept helmet crest',.2,.42,.18,silverHair,(i-2)*.13,2.76,-.23);tuft.rotation.x=-.35;tuft.rotation.z=(i-2)*-.13}
+for(let side of [-1,1]){plate('gold wing insignia feather',.46,.12,.1,goldTrim,side*.28,1.79,.47).rotation.z=side*.28;plate('gold wing insignia outer feather',.42,.1,.1,goldTrim,side*.47,1.72,.43).rotation.z=side*.55}
+sphere('chest skull emblem',.2,goldTrim,0,1.78,.54);
+plate('belt buckle skull plate',.32,.3,.12,goldTrim,0,1.03,.31);
+for(let side of [-1,1]){box('waist purity seal tab',.13,.43,.06,redArmor,side*.43,.94,.38,heroRig);box('seal gold clasp',.17,.09,.08,goldTrim,side*.43,1.13,.4,heroRig)}
+// Back-mounted compact reactor and twin exhaust vents.
+box('back reactor housing',.82,.92,.34,blackArmor,0,1.55,-.48,heroRig);
+for(let side of [-1,1]){let vent=B.MeshBuilder.CreateCylinder('back magenta exhaust', {height:.52,diameter:.2,tessellation:8},scene);vent.parent=heroRig;vent.position.set(side*.27,2.08,-.55);vent.material=m.pink}
+const weapon=new B.TransformNode('heavy plasma cleaver',scene);weapon.parent=heroRig;weapon.position.set(1.13,1.08,.18);
+limb('cleaver reinforced haft',0,-.28,0,0,.62,0,.14,goldTrim,weapon);
+let blade=B.MeshBuilder.CreatePolyhedron('plasma cleaver angular blade',{type:1,size:.78},scene);blade.parent=weapon;blade.position.set(0,.92,.02);blade.scaling.set(.58,1.28,.34);blade.material=m.cyan;
+plate('cleaver magenta edge',.2,1.12,.12,m.pink,0,.94,.27,weapon);
+box('cleaver energy spine',.1,1.16,.1,m.white,0,.95,.34,weapon);
 let hp=100,maxHp=100,kills=0,wave=1,coins=0,runCores=0,skillCount=0,attackCd=0,dashCd=0,dashTime=0,swing=0,comboStep=0,moveX=0,moveY=0,playing=false,paused=true,dead=false,boss=null,bossSpawned=false,invuln=0;
 let stats={damage:1,range:3.3,speed:5.3,armor:0,crit:0,orb:0,heal:0,magnet:0};
 let permanent={vitality:0,damage:0,armor:0,speed:0};
