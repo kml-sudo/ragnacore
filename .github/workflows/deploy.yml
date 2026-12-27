@@ -1,4 +1,5 @@
 name: Deploy RAGNACORE Prototype
+run-name: Deploy RAGNACORE - ${{ github.run_id }}
 on:
   push:
     branches: [main]
