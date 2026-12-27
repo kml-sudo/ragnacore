@@ -17,13 +17,18 @@ const $=id=>document.getElementById(id),canvas=$('renderCanvas');
 const joyOutput=$('joyOutput'),joyTest=$('joyTest');let joyTestOn=false;joyTest.addEventListener('click',()=>{joyTestOn=!joyTestOn;joyOutput.textContent=joyTestOn?'JOY INPUT: TOUCH AND DRAG THE LEFT PAD':'JOY INPUT: TEST PAUSED';joyTest.textContent=joyTestOn?'HIDE JOY TEST':'TEMP JOYSTICK TEST'});window.__joyDebug=(x,y)=>{if(joyTestOn)joyOutput.textContent='JOY X: '+x.toFixed(2)+'  Y: '+y.toFixed(2)+'  '+(Math.hypot(x,y)>.08?'INPUT OK':'CENTER')};
 function wireJoystick(el,knob,setVector){
  let activePointer=null;
- el.style.touchAction='none';el.style.pointerEvents='auto';el.style.userSelect='none';el.style.webkitUserSelect='none';el.style.position='relative';el.style.zIndex='1000';
- const controls=el.closest('.controls');if(controls){controls.style.pointerEvents='auto';controls.style.zIndex='999';}
- function apply(x,y){const r=el.getBoundingClientRect();let dx=x-r.left-r.width/2,dy=y-r.top-r.height/2;const max=Math.max(24,r.width*.36),len=Math.hypot(dx,dy);if(len>max){dx=dx/len*max;dy=dy/len*max;}setVector(dx/max,dy/max);window.__joyDebug?.(dx/max,dy/max);knob.style.transform='translate('+dx+'px,'+dy+'px)';}
+ el.style.touchAction='none';el.style.pointerEvents='auto';el.style.userSelect='none';el.style.webkitUserSelect='none';
+ const controls=el.closest('.controls');if(controls){controls.style.pointerEvents='auto';controls.style.zIndex='1002';}
+ function apply(x,y){const r=el.getBoundingClientRect();let dx=x-r.left-r.width/2,dy=y-r.top-r.height/2;const max=Math.max(24,r.width*.36),len=Math.hypot(dx,dy);if(len>max){dx=dx/len*max;dy=dy/len*max;}const vx=dx/max,vy=dy/max;setVector(vx,vy);window.__joyDebug?.(vx,vy);knob.style.transform='translate('+dx+'px,'+dy+'px)';}
  function reset(){activePointer=null;setVector(0,0);window.__joyDebug?.(0,0);knob.style.transform='translate(0,0)';}
- el.addEventListener('pointerdown',e=>{if(activePointer!==null)return;activePointer=e.pointerId;e.preventDefault();try{el.setPointerCapture(e.pointerId);}catch(_){}apply(e.clientX,e.clientY);});
- el.addEventListener('pointermove',e=>{if(activePointer!==e.pointerId)return;e.preventDefault();apply(e.clientX,e.clientY);});
- const release=e=>{if(activePointer===e.pointerId)reset();};el.addEventListener('pointerup',release);el.addEventListener('pointercancel',release);el.addEventListener('lostpointercapture',release);el.addEventListener('contextmenu',e=>e.preventDefault());
+ // Listen on the document after the initial press so movement remains tracked
+ // even if Android drops pointer capture or the finger drifts outside the pad.
+ el.addEventListener('pointerdown',e=>{if(activePointer!==null)return;activePointer=e.pointerId;e.preventDefault();apply(e.clientX,e.clientY);},{passive:false});
+ document.addEventListener('pointermove',e=>{if(activePointer!==e.pointerId)return;e.preventDefault();apply(e.clientX,e.clientY);},{passive:false});
+ const release=e=>{if(activePointer===e.pointerId){e.preventDefault?.();reset();}};
+ document.addEventListener('pointerup',release,{passive:false});
+ document.addEventListener('pointercancel',release,{passive:false});
+ el.addEventListener('contextmenu',e=>e.preventDefault());
 }
 
 let babylonReady=false;try{babylonReady=!!(window.BABYLON&&window.BABYLON.Engine&&window.BABYLON.Engine.isSupported())}catch(_){babylonReady=false}
