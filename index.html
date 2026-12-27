@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#080d18"><title>RAGNACORE | Roguelite Prototype 0.6.3</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#080d18"><title>RAGNACORE | Roguelite Prototype 0.6.4</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#070c16;color:#effaff;font-family:system-ui,Arial;touch-action:none}#renderCanvas{width:100%;height:100%;display:block;touch-action:none;pointer-events:none}
 #hud{position:fixed;inset:0;z-index:1001;pointer-events:none;text-shadow:0 2px 5px #000}.top{position:absolute;top:max(10px,env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start}.brand{font-size:19px;font-weight:1000;letter-spacing:.15em;color:#68f5ff}.sub{font-size:8px;letter-spacing:.25em;color:#c18aff}.stats{display:flex;gap:6px}.stat{background:#101a2cdd;border:1px solid #3b8499;border-radius:8px;padding:5px 8px;min-width:53px;text-align:center}.stat b{display:block;font-size:16px}.stat small{font-size:8px;color:#9bd8e4;letter-spacing:.1em}.vital{position:absolute;top:68px;left:13px;width: min(54vw,230px)}.bar{height:10px;background:#172131;border:1px solid #547282;border-radius:20px;overflow:hidden}.fill{height:100%;width:100%;background:linear-gradient(90deg,#fa426b,#ff9b63)}.vlabel{font-size:9px;color:#b8dce5;margin-top:3px;letter-spacing:.12em}.objective{position:absolute;top:105px;left:13px;font-size:10px;color:#b9dce6}.bossbar{display:none;position:absolute;top:126px;left:13px;right:13px}.bossbar .fill{background:linear-gradient(90deg,#c331f5,#ff4f83)}.controls{position:fixed;inset:0;z-index:2147483646;pointer-events:none;touch-action:none;padding:0;display:block}.joy{width:116px;height:116px;touch-action:none;border:2px solid #6edce8aa;border-radius:50%;background:#09213288;position:fixed;display:none;pointer-events:none;box-shadow:0 0 22px #05c8e544}.knob{position:absolute;pointer-events:none;width:44px;height:44px;left:34px;top:34px;border-radius:50%;background:linear-gradient(145deg,#9ffaff,#23869c);border:2px solid #d8ffff}.actions{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(2,68px);gap:9px;pointer-events:auto}.act{height:68px;width:68px;border-radius:50%;border:2px solid #75ddeb;background:radial-gradient(circle at 30% 20%,#315d76,#101c32);color:#efffff;font-weight:900;font-size:10px;box-shadow:0 4px 14px #0009;touch-action:none}.act.primary{border-color:#ff9d6c;background:radial-gradient(circle at 30% 20%,#a74b64,#321c39)}.act:active{transform:scale(.94)}#toast{position:absolute;top:39%;left:50%;transform:translate(-50%,-50%);font-size:25px;font-weight:1000;letter-spacing:.12em;color:#76f8ff;opacity:0;text-align:center;white-space:nowrap}
@@ -7,7 +7,7 @@
 @media(min-width:700px){.controls{padding:0 7vw}.joy{width:135px;height:135px}.knob{left:43px;top:43px}.actions{grid-template-columns:repeat(2,78px)}.act{width:78px;height:78px}}
 .diag{position:fixed;left:8px;bottom:8px;z-index:1003;padding:5px 7px;border:1px solid #4c8294;border-radius:6px;background:#06111ee8;color:#a9efff;font:10px monospace;pointer-events:none;white-space:pre-wrap;max-width:calc(100vw - 16px);overflow-wrap:anywhere}</style><script src="https://cdn.babylonjs.com/babylon.js"></script></head><body>
 <div id="overlay" class="hidden"><div class="panel" id="panel"></div></div>\n<canvas id="renderCanvas"></canvas>
-<div id="diag" class="diag">DIAG STARTING</div><div id="hud"><div class="top"><div><div class="brand">RAGNACORE</div><div class="sub">SECTOR 07 // CORE AWAKENING</div><div class="entryBuild">BUILD 0.6.3</div></div><div class="stats"><div class="stat"><b id="kills">0</b><small>KILLS</small></div><div class="stat"><b id="wave">1</b><small>WAVE</small></div><div class="stat"><b id="coins">0</b><small>CORES</small></div></div></div>
+<div id="diag" class="diag">DIAG STARTING</div><div id="hud"><div class="top"><div><div class="brand">RAGNACORE</div><div class="sub">SECTOR 07 // CORE AWAKENING</div><div class="entryBuild">BUILD 0.6.4</div></div><div class="stats"><div class="stat"><b id="kills">0</b><small>KILLS</small></div><div class="stat"><b id="wave">1</b><small>WAVE</small></div><div class="stat"><b id="coins">0</b><small>CORES</small></div></div></div>
 <div class="vital"><div class="bar"><div class="fill" id="hp"></div></div><div class="vlabel">VITALITY <span id="hpnum">100</span>/100</div></div><div class="objective" id="objective">ELIMINATE HOSTILES · 0 / 5 TO CORE UPGRADE</div><div class="bossbar" id="bossbar"><div class="bar"><div class="fill" id="bosshp"></div></div><div class="vlabel">TITAN // CORE INTEGRITY</div></div><div id="toast"></div>
 </div><div class="controls"><div class="joy" id="joy"><div class="knob" id="knob"></div></div></div>
 
@@ -90,16 +90,58 @@ function drawArena(){
 function drawUnit(x,z,boss,isHero,flash){
  const p=projected(x,z,0);ctx.save();ctx.translate(p.x,p.y);
  ctx.fillStyle='#02071299';ctx.beginPath();ctx.ellipse(0,3,boss?24:13,7,0,0,Math.PI*2);ctx.fill();
- const scale=boss?1.55:1;
+ const scale=boss?1.55:isHero?1.42:1;
+ ctx.scale(scale,scale);
  if(isHero){
-  ctx.fillStyle=flash?'#ffffff':'#456c86';polyLocal([[-11,-38],[0,-50],[11,-38],[10,-13],[0,-7],[-10,-13]],ctx.fillStyle);
-  ctx.fillStyle='#a9c6d5';polyLocal([[-19,-37],[-12,-46],[-4,-41],[-8,-28],[-18,-27]],ctx.fillStyle);polyLocal([[19,-37],[12,-46],[4,-41],[8,-28],[18,-27]],'#637d91');
-  polyLocal([[-8,-12],[-3,-12],[-4,0],[-12,0]],'#24344a');polyLocal([[3,-12],[8,-12],[12,0],[4,0]],'#24344a');
-  polyLocal([[-7,-46],[0,-56],[8,-46],[6,-35],[-6,-35]],'#d0dce2');polyLocal([[-6,-43],[6,-43],[6,-39],[-6,-39]],'#18e7f0');
-  ctx.fillStyle='#d52aff';ctx.beginPath();ctx.arc(0,-27,4,0,Math.PI*2);ctx.fill();
-  polyLocal([[13,-34],[19,-41],[25,-29],[19,-13],[14,-17]],'#17dce8');
+  const metal=ctx.createLinearGradient(-18,-50,18,-5);metal.addColorStop(0,'#b9c4d0');metal.addColorStop(.25,'#4b596b');metal.addColorStop(.55,'#182333');metal.addColorStop(1,'#050b15');
+  const crimson=ctx.createLinearGradient(-22,-48,0,-25);crimson.addColorStop(0,'#f06b7f');crimson.addColorStop(.3,'#a52d49');crimson.addColorStop(1,'#451525');
+  const gold='#d7b16b',pink='#ff35d7';
+  // legs: layered greaves, knee guards and magenta power channels
+  polyLocal([[-10,-19],[-3,-19],[-4,-3],[-13,0],[-16,-4]],metal);
+  polyLocal([[3,-19],[10,-19],[16,-4],[12,0],[4,-3]],metal);
+  polyLocal([[-13,-12],[-4,-13],[-5,-5],[-14,-4]],'#536176');polyLocal([[4,-13],[13,-12],[14,-4],[5,-5]],'#536176');
+  polyLocal([[-15,-7],[-5,-8],[-6,-3],[-16,-2]],gold);polyLocal([[5,-8],[15,-7],[16,-2],[6,-3]],gold);
+  polyLocal([[-16,-2],[-5,-3],[-4,1],[-18,1]],'#090f1b');polyLocal([[4,-3],[16,-2],[18,1],[5,1]],'#090f1b');
+  // torso and segmented abdominal cuirass
+  polyLocal([[-12,-43],[-8,-48],[8,-48],[12,-43],[10,-20],[0,-15],[-10,-20]],metal);
+  polyLocal([[-9,-39],[0,-44],[9,-39],[7,-28],[0,-25],[-7,-28]],'#273448');
+  polyLocal([[-7,-27],[7,-27],[8,-21],[0,-18],[-8,-21]],'#111b2b');
+  polyLocal([[-5,-34],[0,-36],[5,-34],[4,-30],[0,-29],[-4,-30]],gold);
+  // oversized crimson heraldic pauldron and opposite layered shoulder
+  polyLocal([[-23,-45],[-19,-52],[-8,-51],[-5,-44],[-8,-34],[-20,-34],[-25,-39]],crimson);
+  polyLocal([[-23,-45],[-19,-52],[-8,-51],[-5,-44],[-8,-41],[-21,-42]],gold);
+  polyLocal([[-19,-46],[-14,-49],[-9,-46],[-13,-43]],'#f4dca7');
+  polyLocal([[8,-48],[18,-49],[24,-43],[22,-35],[12,-34],[7,-39]],metal);
+  polyLocal([[10,-47],[18,-48],[23,-43],[20,-40],[11,-41]],'#8494a8');
+  // arms, gauntlets and glowing forearm rails
+  polyLocal([[-22,-37],[-16,-39],[-12,-33],[-14,-23],[-21,-21],[-25,-28]],'#263449');
+  polyLocal([[15,-38],[21,-37],[25,-28],[21,-21],[14,-23],[12,-32]],'#34465d');
+  polyLocal([[-22,-30],[-17,-31],[-15,-22],[-20,-19],[-25,-23]],metal);
+  polyLocal([[17,-31],[22,-30],[25,-23],[20,-19],[15,-22]],metal);
+  polyLocal([[-22,-29],[-19,-29],[-18,-23],[-21,-22]],pink);polyLocal([[19,-29],[22,-29],[21,-22],[18,-23]],pink);
+  // helmet, brow crest, respirator and hot-pink visor
+  polyLocal([[-9,-55],[-6,-61],[5,-62],[11,-56],[10,-47],[5,-43],[-7,-44],[-11,-49]],metal);
+  polyLocal([[-10,-54],[-7,-61],[6,-62],[11,-56],[8,-53],[-8,-53]],'#0b1422');
+  polyLocal([[-10,-54],[-5,-58],[6,-58],[10,-54],[7,-51],[-8,-51]],pink);
+  ctx.shadowColor=pink;ctx.shadowBlur=10;ctx.fillStyle='#ffb4f2';ctx.fillRect(-7,-55,14,2);ctx.shadowBlur=0;
+  polyLocal([[-7,-49],[7,-49],[6,-44],[0,-42],[-6,-44]],'#111a29');
+  polyLocal([[-5,-46],[-2,-46],[-2,-43],[-5,-43]],gold);polyLocal([[2,-46],[5,-46],[5,-43],[2,-43]],gold);
+  // gold winged skull insignia on chest
+  polyLocal([[-10,-39],[-17,-42],[-12,-37],[-8,-37]],gold);polyLocal([[10,-39],[17,-42],[12,-37],[8,-37]],gold);
+  ctx.fillStyle=gold;ctx.beginPath();ctx.arc(0,-38,3.2,0,Math.PI*2);ctx.fill();ctx.fillStyle='#332316';ctx.fillRect(-1.8,-38,1.2,2);ctx.fillRect(.8,-38,1.2,2);
+  // belt, purity seal and back reactor
+  polyLocal([[-9,-20],[9,-20],[10,-16],[-10,-16]],'#080e19');polyLocal([[-3,-20],[3,-20],[3,-16],[-3,-16]],gold);
+  polyLocal([[7,-20],[12,-18],[12,-10],[8,-12]],'#8d263f');
+  // plasma cleaver held at right side
+  polyLocal([[20,-23],[23,-20],[30,-7],[27,-5],[18,-18]],'#a9b6c5');
+  polyLocal([[25,-15],[35,-4],[31,-2],[23,-12]],'#1c2a3d');
+  ctx.shadowColor=pink;ctx.shadowBlur=8;polyLocal([[29,-10],[39,-2],[34,-1],[26,-8]],pink);ctx.shadowBlur=0;
+  // shoulder insignia, layered armor rivets and energy reactor
+  ctx.fillStyle='#f4e8d0';ctx.font='bold 5px system-ui';ctx.fillText('R',-18,-38);
+  ctx.fillStyle=pink;ctx.shadowColor=pink;ctx.shadowBlur=7;ctx.fillRect(-2,-25,4,2);ctx.fillRect(-1,-18,2,2);ctx.shadowBlur=0;
+  for(const q of [[-20,-45],[-10,-48],[17,-44],[-13,-25],[13,-25]]){ctx.fillStyle=gold;ctx.beginPath();ctx.arc(q[0],q[1],.8,0,Math.PI*2);ctx.fill()}
  }else{
-  ctx.scale(scale,scale);
+  ctx.scale(1,1);
   polyLocal([[-10,-38],[0,-47],[10,-38],[9,-14],[0,-7],[-9,-14]],flash?'#ff879c':'#63345f');
   polyLocal([[-17,-36],[-11,-45],[-4,-39],[-8,-28],[-16,-27]],'#798b9b');polyLocal([[17,-36],[11,-45],[4,-39],[8,-28],[16,-27]],'#798b9b');
   polyLocal([[-6,-13],[-1,-13],[-3,0],[-10,0]],'#202e43');polyLocal([[2,-13],[7,-13],[11,0],[4,0]],'#202e43');
