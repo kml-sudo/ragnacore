@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#090611">
+<title>RAGNACORE | Frame Upgrade</title>
+<style>
+:root{--bg:#090611;--panel:#130c1b;--line:#71377e;--pink:#f32acb;--pink2:#ff72e8;--text:#f8efff;--muted:#bcaac5;--gold:#ffc94d;--cyan:#42dcff}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 50% 15%,#24102d 0,#0b0712 42%,#07050b 100%);color:var(--text);font-family:system-ui,Arial,sans-serif}body{padding:14px 14px 30px;max-width:760px;margin:auto}.top{display:grid;grid-template-columns:76px 1fr auto;gap:12px;align-items:center;padding:4px 0 13px;border-bottom:1px solid #54245d}.avatar{width:76px;height:76px;border:2px solid var(--pink2);border-radius:19px;display:grid;place-items:center;background:linear-gradient(145deg,#32163d,#0b0a13);box-shadow:0 0 20px #f32acb55}.avatar span{font-size:43px;filter:drop-shadow(0 0 9px #ff55dd)}.brand{font-size:clamp(18px,5vw,27px);font-weight:1000;font-style:italic;letter-spacing:.08em;text-shadow:0 0 14px #e52dcc88}.level{font-size:12px;color:#eadcf1;margin-top:3px}.xp{height:12px;border:1px solid #a14b9d;border-radius:20px;overflow:hidden;background:#211126;margin-top:7px}.xp i{display:block;width:55%;height:100%;background:linear-gradient(90deg,#9b1eae,#ff48d2);box-shadow:0 0 12px #ff39d2}.resources{display:flex;gap:6px;margin-top:8px}.resource{flex:1;min-width:0;border:1px solid #71377e;border-radius:8px;padding:6px;text-align:center;background:#160d1c;font-size:12px}.resource b{color:#fff}.head-actions{display:flex;gap:7px}.round{width:42px;height:42px;border:1px solid #88418e;border-radius:12px;background:#150c1b;color:#fff;font-size:20px}.section-head{display:flex;align-items:center;gap:9px;margin:17px 0 12px}.slashes{color:var(--pink);font-weight:1000;font-size:25px}.section-head h1{font-size:25px;font-style:italic;letter-spacing:.03em;margin:0}.tab{display:flex;gap:7px;margin-bottom:14px}.tab button{flex:1;padding:12px 5px;border:2px solid #70417b;border-radius:12px;background:#100a16;color:#e9d9ef;font-weight:750;font-size:13px}.tab button.active{border-color:#ff74e6;background:linear-gradient(135deg,#ed1bb7,#8f167e);box-shadow:0 0 17px #ed1bb755;color:white}.feature{display:grid;grid-template-columns:1.02fr 1fr;gap:12px;align-items:stretch}.showcase{min-height:230px;border:1px solid #8a3986;border-radius:13px;background:radial-gradient(ellipse at 50% 48%,#7d286b77,#1c0c24 48%,#0b0711 78%);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}.showcase:before{content:"";position:absolute;width:74%;aspect-ratio:1;border:3px solid #f8ca3d;transform:rotate(45deg);box-shadow:0 0 18px #f6c63788;opacity:.7}.showcase:after{content:"";position:absolute;bottom:27px;width:80%;height:2px;background:linear-gradient(90deg,transparent,#ff59df,transparent);box-shadow:0 0 16px #ff40db}.mech{position:relative;z-index:1;width:150px;height:180px;filter:drop-shadow(0 0 13px #f52ecb66);transition:filter .2s,transform .2s}.mech .head{position:absolute;left:52px;top:6px;width:47px;height:39px;border:3px solid #a88aa9;border-radius:13px 13px 8px 8px;background:linear-gradient(145deg,#4e405c,#171421);box-shadow:inset 0 0 9px #000}.mech .visor{position:absolute;left:58px;top:21px;width:35px;height:7px;border-radius:5px;background:var(--glow,#f32acb);box-shadow:0 0 13px var(--glow,#f32acb)}.mech .body{position:absolute;left:37px;top:43px;width:77px;height:70px;border:4px solid #8f7895;border-radius:17px 17px 10px 10px;background:linear-gradient(135deg,#6e526c,#211927 55%,#100d16);clip-path:polygon(17% 0,83% 0,100% 25%,89% 100%,11% 100%,0 25%)}.mech .core{position:absolute;left:61px;top:62px;width:30px;height:30px;border:4px solid #f2a4e7;border-radius:50%;background:radial-gradient(circle,#fff 0 8%,var(--glow,#f32acb) 24%,#65145e 65%);box-shadow:0 0 15px var(--glow,#f32acb)}.mech .arm{position:absolute;top:53px;width:25px;height:64px;border:3px solid #9a829d;border-radius:9px;background:linear-gradient(90deg,#413447,#18131e)}.mech .arm.left{left:12px;transform:rotate(12deg)}.mech .arm.right{right:12px;transform:rotate(-12deg)}.mech .leg{position:absolute;top:108px;width:29px;height:62px;border:3px solid #9a829d;border-radius:7px 7px 10px 10px;background:linear-gradient(90deg,#4c3a51,#17131e)}.mech .leg.left{left:39px}.mech .leg.right{right:39px}.mech .foot{position:absolute;bottom:2px;width:37px;height:12px;border:2px solid #a58ba5;border-radius:5px;background:#241b2b}.mech .foot.left{left:33px}.mech .foot.right{right:33px}.showcase[data-stage="2"] .mech{--glow:#36d9ff}.showcase[data-stage="3"] .mech{--glow:#ad63ff;filter:drop-shadow(0 0 15px #9d55ff88)}.showcase[data-stage="4"] .mech{--glow:#ffc43e;filter:drop-shadow(0 0 18px #ffc43eaa)}.showcase[data-stage="2"] .body{border-color:#62d8ee}.showcase[data-stage="3"] .body{border-color:#b77cff}.showcase[data-stage="4"] .body{border-color:#f7c84a}.stage-tag{position:absolute;bottom:10px;z-index:2;left:0;right:0;text-align:center;font-size:12px;font-weight:850}.stars{color:var(--gold);letter-spacing:4px;font-size:17px}.item-info{display:flex;flex-direction:column;gap:9px}.item-title{display:flex;align-items:center;justify-content:space-between;gap:6px}.item-title h2{margin:0;font-size:25px;font-style:italic}.lv{border:2px solid var(--pink2);border-radius:9px;padding:5px 8px;color:#fff;font-size:12px;font-weight:850;white-space:nowrap}.subtitle{color:#c9b9d0;font-size:13px;margin-top:-6px}.stats{border:2px solid #82418c;border-radius:12px;padding:10px 12px;background:#150d1c}.statline{display:flex;justify-content:space-between;align-items:center;padding:5px 0;font-size:14px}.statline+.statline{border-top:1px solid #44264b}.statline b{font-variant-numeric:tabular-nums}.lower{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:13px}.box{border:1px solid #91428d;border-radius:10px;background:#130b19;padding:10px}.box h3{font-size:15px;margin:0 0 9px}.materials{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.mat{border:2px solid #70417c;border-radius:9px;min-width:0;padding:8px 3px;text-align:center;background:linear-gradient(145deg,#21152b,#0d0a13)}.mat .icon{font-size:27px;display:block}.mat b{display:block;font-size:12px;margin-top:4px}.mat small{font-size:10px;color:#9ef7d0}.effect{padding-left:0;margin:0;list-style:none;font-size:12px;line-height:1.55;color:#e6d9ec}.effect li:before{content:"◆";color:var(--pink);margin-right:7px}.upgrade-row{display:grid;grid-template-columns:120px 1fr;gap:12px;margin-top:13px;align-items:center}.max-label{border:2px solid var(--pink2);border-radius:9px;padding:12px 6px;text-align:center;font-weight:850;font-size:13px}.upgrade-btn{border:2px solid #a95caa;border-radius:12px;padding:14px 8px;background:linear-gradient(110deg,#5e1a61,#24142e);color:#fff;font-weight:900;font-size:16px;box-shadow:0 0 14px #e72cc633}.upgrade-btn:disabled{opacity:.6;color:#c9b7d2;background:#34283c;box-shadow:none}.hint{text-align:center;color:#bba9c3;font-size:10px;margin:7px 0 0}.evolution{border:1px solid #87418b;border-radius:10px;background:#100a16;padding:10px;margin-top:13px}.evolution h3{font-size:15px;margin:0 0 9px}.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.stage{border:2px solid #8a3e8d;border-radius:9px;padding:8px 3px;text-align:center;background:#160e1c;min-width:0}.stage:nth-child(2){border-color:#36cbe8}.stage:nth-child(3){border-color:#9562d5}.stage:nth-child(4){border-color:#e9b839}.stage .mini{font-size:25px;display:block}.stage strong{display:block;font-size:11px;margin-top:4px}.stage small{font-size:10px;color:#cdbbd3}.stage.active{box-shadow:0 0 13px #f32acb88;background:#29112c}.notice{position:fixed;left:50%;bottom:18px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#24102b;border:1px solid var(--pink2);border-radius:9px;padding:10px 15px;font-size:12px;transition:.2s;white-space:nowrap}.notice.show{opacity:1;transform:translate(-50%,0)}.back{display:block;text-align:center;color:#d8b7dd;text-decoration:none;font-size:12px;margin-top:16px}
+@media(max-width:430px){body{padding:10px}.top{grid-template-columns:62px 1fr auto;gap:8px}.avatar{width:62px;height:62px}.avatar span{font-size:34px}.round{width:35px;height:35px}.feature{grid-template-columns:.95fr 1.05fr;gap:8px}.showcase{min-height:205px}.mech{transform:scale(.88)}.item-title h2{font-size:21px}.lv{font-size:10px;padding:4px 6px}.stats{padding:7px}.statline{font-size:12px}.lower{gap:7px}.box{padding:8px}.box h3{font-size:13px}.effect{font-size:11px}.upgrade-row{grid-template-columns:94px 1fr}.upgrade-btn{font-size:14px}.stage{padding:7px 2px}.stage .mini{font-size:21px}.stage strong{font-size:10px}.stage small{font-size:9px}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="avatar"><span>◈</span></div>
+ <div><div class="brand">RAGNACORE</div><div class="level"><b>LV 16</b> &nbsp; WARFORGED VANGUARD</div><div class="xp"><i></i></div><div class="resources"><div class="resource">⚡ <b id="credits">∞</b></div><div class="resource">⬡ <b>∞</b></div><div class="resource">♦ <b>∞</b></div></div></div>
+ <div class="head-actions"><button class="round" aria-label="Messages">✉</button><button class="round" aria-label="Settings">⚙</button></div>
+</header>
+<div class="section-head"><span class="slashes">//</span><h1>UPGRADE</h1></div>
+<nav class="tab"><button class="active" type="button">Frame</button><button type="button" disabled>Weapon</button><button type="button" disabled>Armor</button><button type="button" disabled>Core</button></nav>
+<main>
+ <section class="feature">
+  <div class="showcase" id="showcase" data-stage="1">
+   <div class="mech" aria-label="Vanguard Chassis preview"><div class="head"></div><div class="visor"></div><div class="body"></div><div class="core"></div><div class="arm left"></div><div class="arm right"></div><div class="leg left"></div><div class="leg right"></div><div class="foot left"></div><div class="foot right"></div></div>
+   <div class="stage-tag"><div class="stars" id="starView">★☆☆☆</div><span id="rarityView">Rare</span></div>
+  </div>
+  <div class="item-info">
+   <div class="item-title"><h2>Frame</h2><span class="lv" id="levelBadge">Lv.1/40</span></div>
+   <div class="subtitle">Vanguard Chassis</div>
+   <div class="stats"><div class="statline"><span>♥ &nbsp;Max HP</span><b id="hpStat">100</b></div><div class="statline"><span>✚ &nbsp;Repair</span><b id="repairStat">10 HP</b></div></div>
+   <div class="box"><h3>Frame Bonus</h3><ul class="effect" id="effects"><li>Increases maximum HP.</li><li>Repairs HP after every wave.</li><li>Each form lights up more of the body.</li></ul></div>
+  </div>
+ </section>
+ <section class="lower">
+  <div class="box"><h3>Upgrade Materials</h3><div class="materials"><div class="mat"><span class="icon">⬡</span><b>Alloy</b><small id="alloyCount">∞</small></div><div class="mat"><span class="icon">▣</span><b>Core</b><small id="coreCount">∞</small></div><div class="mat"><span class="icon">♦</span><b>Crystal</b><small id="crystalCount">∞</small></div></div></div>
+  <div class="box"><h3>Upgrade Effect</h3><ul class="effect"><li>Increase maximum HP.</li><li>Repair HP after every wave.</li><li>Higher forms unlock stronger chassis visuals.</li></ul></div>
+ </section>
+ <section class="upgrade-row"><div class="max-label" id="progressLabel">LEVEL 1</div><button class="upgrade-btn" id="upgradeBtn" type="button">UPGRADE FRAME</button></section>
+ <p class="hint" id="upgradeHint">Demo progression: tap to advance the Frame level.</p>
+ <section class="evolution"><h3>Frame Evolution (Awaken)</h3><div class="stages" id="stages">
+  <div class="stage active" data-stage="1"><span class="mini">♟</span><strong>Lv.1–10</strong><small>★</small></div>
+  <div class="stage" data-stage="2"><span class="mini">♟</span><strong>Lv.11–20</strong><small>★★</small></div>
+  <div class="stage" data-stage="3"><span class="mini">♟</span><strong>Lv.21–30</strong><small>★★★</small></div>
+  <div class="stage" data-stage="4"><span class="mini">♟</span><strong>Lv.31–40</strong><small>★★★★</small></div>
+ </div></section>
+</main>
+<a class="back" href="./index.html">← BACK TO RAGNACORE</a>
+<div class="notice" id="notice"></div>
+<script>
+(()=> {
+ const $=id=>document.getElementById(id);
+ const state={level:1,max:40};
+ const stageFor=level=>Math.min(4,Math.floor((level-1)/10)+1);
+ const rarity=['Rare','Epic','Legendary','Mythic'];
+ const glow=['#f32acb','#36d9ff','#ad63ff','#ffc43e'];
+ const hpFor=level=>Math.round(100+(level-1)*6.62);
+ const repairFor=level=>Math.round(10+(level-1)*0.72);
+ function render(){
+  const s=stageFor(state.level);
+  $('showcase').dataset.stage=s;
+  $('levelBadge').textContent='Lv.'+state.level+'/40';
+  $('starView').textContent='★'.repeat(s)+'☆'.repeat(4-s);
+  $('rarityView').textContent=rarity[s-1];
+  $('hpStat').textContent=hpFor(state.level);
+  $('repairStat').textContent=repairFor(state.level)+' HP';
+  $('progressLabel').textContent=state.level===40?'MAX LEVEL':'LEVEL '+state.level;
+  $('upgradeBtn').disabled=state.level>=40;
+  $('upgradeBtn').textContent=state.level>=40?'MAXED':'UPGRADE FRAME  ·  '+(state.level+1);
+  $('upgradeHint').textContent=state.level>=40?'Frame fully awakened. Maximum level reached.':'Next level: '+(state.level+1)+'  ·  HP +'+(hpFor(state.level+1)-hpFor(state.level))+'  ·  Repair +'+(repairFor(state.level+1)-repairFor(state.level))+' HP';
+  document.querySelectorAll('.stage').forEach(el=>el.classList.toggle('active',Number(el.dataset.stage)===s));
+ }
+ $('upgradeBtn').addEventListener('click',()=>{
+  if(state.level>=40)return;
+  state.level++;
+  render();
+  const n=$('notice');n.textContent=state.level%10===1?'FRAME EVOLUTION UNLOCKED · '+rarity[stageFor(state.level)-1].toUpperCase():'FRAME UPGRADED · LEVEL '+state.level;
+  n.classList.add('show');clearTimeout(window.__noticeTimer);window.__noticeTimer=setTimeout(()=>n.classList.remove('show'),1700);
+ });
+ render();
+})();
+</script>
+</body></html>
